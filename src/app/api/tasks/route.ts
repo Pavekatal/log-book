@@ -2,7 +2,6 @@ import { getDb } from '../../../../lib/db';
 import { TaskInput, TaskType } from '@/src/shared-types/sharedTypes';
 import { NextResponse } from 'next/server';
 import { extractUserIdFromRequest } from '../days/route';
-import { error } from 'console';
 
 export async function GET(): Promise<Response> {
   const db = await getDb();

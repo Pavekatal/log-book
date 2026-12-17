@@ -19,6 +19,9 @@ export default function FetchingDays() {
       getDays()
         .then((res) => {
           dispatch(setDays(res));
+
+          const getToday = res.map((r) => r._idDay)[0];
+          dispatch(setToday(getToday));
         })
         .catch((error) => {
           if (error instanceof AxiosError) {

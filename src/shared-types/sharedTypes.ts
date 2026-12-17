@@ -56,6 +56,7 @@ export type ResponseTask = {
 
 export interface DayForPost {
   userId?: string;
+  date?: string;
 }
 
 export interface UserType {

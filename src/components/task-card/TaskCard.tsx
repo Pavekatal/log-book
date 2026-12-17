@@ -23,6 +23,7 @@ import axios from 'axios';
 
 interface TaskProp {
   task: TaskType;
+  isEditTable: boolean;
 }
 
 export default function TaskCard({ task }: TaskProp) {
@@ -130,15 +131,18 @@ export default function TaskCard({ task }: TaskProp) {
       dispatch(setMessage('Задача удалена успешно'));
       console.log('Задача удалена успешно');
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        dispatch(setIsShowMessage(true));
-        dispatch(setMessage(err.message));
-        console.log(err.message);
-      } else {
-        dispatch(setIsShowMessage(true));
-        dispatch(setMessage('Произошла ошибка отправки данных'));
-        console.log('Произошла ошибка отправки данных', err);
-      }
+      dispatch(setIsShowMessage(true));
+      const serverErrorMessage = axios.isAxiosError(err)
+        ? err.response?.data.error
+        : undefined;
+      const finalErrorMessage =
+        serverErrorMessage ||
+        (err instanceof Error
+          ? err.message
+          : 'Произошла ошибка отправки данных');
+      dispatch(setMessage(finalErrorMessage));
+      console.log('Произошла ошибка отправки данных', err);
+      setIsEdit(false);
     }
   };
 

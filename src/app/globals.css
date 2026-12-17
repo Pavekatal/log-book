@@ -88,6 +88,22 @@ button {
   box-shadow: 4px 2px 11px 0px #67e6dc;
 }
 
+.btn-delete {
+  color: #f785d1;
+  font-family: 'Inter';
+  border: none;
+  /* font-style: Semi Bold; */
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: 1%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-delete:hover {
+  box-shadow: 4px 2px 11px 0px #f785d1;
+}
+
 .popup-form-task {
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 8px;

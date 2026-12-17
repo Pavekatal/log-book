@@ -127,6 +127,29 @@ export async function DELETE(
     const { id } = await context.params;
     const db = await getDb();
 
+    // находим, какому дню и пользователю относится задача
+    const tasksInfo = await db.get<{ userId: string; dayId: string }>(
+      'SELECT userId, dayId FROM tasks WHERE _id = ?',
+      [id],
+    );
+
+    if (!tasksInfo) {
+      return NextResponse.json({ error: 'Task not found' }, { status: 404 });
+    }
+
+    // находим последний день пользователя
+    const latestDay = await db.get<{ _idDay: string }>(
+      'SELECT _idDay FROM days WHERE userId = ? ORDER BY currentDay DESC LIMIT 1',
+      [tasksInfo.userId],
+    );
+
+    if (!latestDay || tasksInfo.dayId !== latestDay._idDay) {
+      return NextResponse.json(
+        { error: 'Задачи из прошлых дней нельзя удалять' },
+        { status: 403 },
+      );
+    }
+
     const result = await db.run('DELETE FROM tasks WHERE _id = ?', id);
 
     if (result.changes === 0) {

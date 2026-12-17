@@ -286,3 +286,5 @@ export async function POST(req: Request): Promise<Response> {
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
+
+// API удаление дня
