@@ -64,14 +64,6 @@ const taskSlice = createSlice({
           break;
         }
       }
-      // state.tasks = state.tasks.map((t) =>
-      //   t._id === action.payload.id
-      //     ? {
-      //         ...t,
-      //         checked: action.payload.checked,
-      //       }
-      //     : t,
-      // );
     },
     setMessage: (state, action: PayloadAction<string>) => {
       state.message = action.payload;
