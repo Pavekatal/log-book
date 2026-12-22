@@ -88,7 +88,7 @@ async function getDbInternal(): Promise<Database> {
 }
 
 export async function getDb(): Promise<Database> {
-  // Если инциализация уже запущена или заевршена, возвращаем этот же промис
+  // Если инциализация уже запущена или завершена, возвращаем этот же промис
   if (!dbPromise) {
     dbPromise = getDbInternal();
   }
